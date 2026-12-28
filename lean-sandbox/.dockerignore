@@ -1,0 +1,8 @@
+.DS_Store
+docker/
+logs/
+
+projects/.git
+projects/.github
+projects/.lake
+projects/build

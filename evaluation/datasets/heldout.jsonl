@@ -1,0 +1,50 @@
+{"id": "heldout_01", "category": "parity", "theorem": "The sum of two odd integers is even.", "reference": "∀ a b : ℤ, Odd a → Odd b → Even (a + b)", "expected_truth": true}
+{"id": "heldout_02", "category": "parity", "theorem": "The difference of two even integers is odd.", "reference": "∀ a b : ℤ, Even a → Even b → Odd (a - b)", "expected_truth": false}
+{"id": "heldout_03", "category": "parity", "theorem": "Every natural number becomes odd when doubled and then increased by one.", "reference": "∀ n : ℕ, Odd (2 * n + 1)", "expected_truth": true}
+{"id": "heldout_04", "category": "parity", "theorem": "Every natural number whose cube is odd is even.", "reference": "∀ n : ℕ, Odd (n ^ 3) → Even n", "expected_truth": false}
+{"id": "heldout_05", "category": "parity", "theorem": "An even integer times any integer is even.", "reference": "∀ x y : ℤ, Even x → Even (x * y)", "expected_truth": true}
+{"id": "heldout_06", "category": "divisibility", "theorem": "Every natural number divisible by four is divisible by eight.", "reference": "∀ n : ℕ, 4 ∣ n → 8 ∣ n", "expected_truth": false}
+{"id": "heldout_07", "category": "divisibility", "theorem": "If an integer divides two integers, it divides their difference.", "reference": "∀ d a b : ℤ, d ∣ a → d ∣ b → d ∣ (a - b)", "expected_truth": true}
+{"id": "heldout_08", "category": "divisibility", "theorem": "Nine divides the square of every integer divisible by three.", "reference": "∀ x : ℤ, 3 ∣ x → 9 ∣ x ^ 2", "expected_truth": true}
+{"id": "heldout_09", "category": "divisibility", "theorem": "Every positive natural number divides twelve.", "reference": "∀ n : ℕ, 0 < n → n ∣ 12", "expected_truth": false}
+{"id": "heldout_10", "category": "divisibility", "theorem": "For natural numbers a and b, if a divides b, then a divides twice b.", "reference": "∀ a b : ℕ, a ∣ b → a ∣ (2 * b)", "expected_truth": true}
+{"id": "heldout_11", "category": "arithmetic", "theorem": "For all integers x and y, the difference of their squares equals their difference times their sum.", "reference": "∀ x y : ℤ, x ^ 2 - y ^ 2 = (x - y) * (x + y)", "expected_truth": true}
+{"id": "heldout_12", "category": "arithmetic", "theorem": "For any two natural numbers the square of their sum equals the sum of their squares.", "reference": "∀ a b : ℕ, (a + b) ^ 2 = a ^ 2 + b ^ 2", "expected_truth": false}
+{"id": "heldout_13", "category": "arithmetic", "theorem": "Tripling a natural number is the same as adding it to itself twice more.", "reference": "∀ a : ℕ, 3 * a = a + a + a", "expected_truth": true}
+{"id": "heldout_14", "category": "arithmetic", "theorem": "Subtracting an integer from itself yields zero.", "reference": "∀ x : ℤ, x - x = 0", "expected_truth": true}
+{"id": "heldout_15", "category": "arithmetic", "theorem": "For every rational number x, twice x equals x squared.", "reference": "∀ x : ℚ, 2 * x = x ^ 2", "expected_truth": false}
+{"id": "heldout_16", "category": "order", "theorem": "Every natural number is at most its square.", "reference": "∀ n : ℕ, n ≤ n ^ 2", "expected_truth": true}
+{"id": "heldout_17", "category": "order", "theorem": "The square of a real number is always at least the number itself.", "reference": "∀ x : ℝ, x ^ 2 ≥ x", "expected_truth": false}
+{"id": "heldout_18", "category": "order", "theorem": "Adding the same integer to two strictly ordered integers preserves their strict order.", "reference": "∀ x y z : ℤ, x < y → x + z < y + z", "expected_truth": true}
+{"id": "heldout_19", "category": "order", "theorem": "Every rational number smaller than two is at most one.", "reference": "∀ x : ℚ, x < 2 → x ≤ 1", "expected_truth": false}
+{"id": "heldout_20", "category": "order", "theorem": "If a real number is negative, its cube is negative.", "reference": "∀ x : ℝ, x < 0 → x ^ 3 < 0", "expected_truth": true}
+{"id": "heldout_21", "category": "implication", "theorem": "For real numbers x and y, if x is positive and y is negative, then their sum is positive.", "reference": "∀ x y : ℝ, x > 0 → y < 0 → x + y > 0", "expected_truth": false}
+{"id": "heldout_22", "category": "implication", "theorem": "For integers a and b, a product of zero implies that at least one factor is zero.", "reference": "∀ a b : ℤ, a * b = 0 → a = 0 ∨ b = 0", "expected_truth": true}
+{"id": "heldout_23", "category": "implication", "theorem": "For natural numbers x and y, x equals y whenever x is at most y.", "reference": "∀ x y : ℕ, x ≤ y → x = y", "expected_truth": false}
+{"id": "heldout_24", "category": "implication", "theorem": "For a rational number x, being greater than three is sufficient for being greater than two.", "reference": "∀ x : ℚ, x > 3 → x > 2", "expected_truth": true}
+{"id": "heldout_25", "category": "implication", "theorem": "A natural number can be greater than ten only if it is greater than five.", "reference": "∀ n : ℕ, n > 10 → n > 5", "expected_truth": true}
+{"id": "heldout_26", "category": "iff", "theorem": "An integer is zero if and only if its cube is one.", "reference": "∀ x : ℤ, x = 0 ↔ x ^ 3 = 1", "expected_truth": false}
+{"id": "heldout_27", "category": "iff", "theorem": "Two natural numbers are equal exactly when their successors are equal.", "reference": "∀ m n : ℕ, m = n ↔ m + 1 = n + 1", "expected_truth": true}
+{"id": "heldout_28", "category": "iff", "theorem": "For every real x, the square of x is one exactly when x is one or negative one.", "reference": "∀ x : ℝ, x ^ 2 = 1 ↔ x = 1 ∨ x = -1", "expected_truth": true}
+{"id": "heldout_29", "category": "iff", "theorem": "For integers x and y, x is smaller than y exactly when their squares are strictly ordered in the same direction.", "reference": "∀ x y : ℤ, x < y ↔ x ^ 2 < y ^ 2", "expected_truth": false}
+{"id": "heldout_30", "category": "iff", "theorem": "A natural number is divisible by ten if and only if it is divisible by both two and five.", "reference": "∀ n : ℕ, 10 ∣ n ↔ (2 ∣ n ∧ 5 ∣ n)", "expected_truth": true}
+{"id": "heldout_31", "category": "existence", "theorem": "There is an integer smaller than negative five whose square is 36.", "reference": "∃ z : ℤ, z < -5 ∧ z ^ 2 = 36", "expected_truth": true}
+{"id": "heldout_32", "category": "existence", "theorem": "There is exactly one real number whose square is four.", "reference": "∃! x : ℝ, x ^ 2 = 4", "expected_truth": false}
+{"id": "heldout_33", "category": "existence", "theorem": "There is a unique rational number whose triple is one.", "reference": "∃! q : ℚ, 3 * q = 1", "expected_truth": true}
+{"id": "heldout_34", "category": "existence", "theorem": "Some natural number is strictly between seven and eight.", "reference": "∃ n : ℕ, 7 < n ∧ n < 8", "expected_truth": false}
+{"id": "heldout_35", "category": "existence", "theorem": "There exists a natural number that is both odd and divisible by nine.", "reference": "∃ n : ℕ, Odd n ∧ 9 ∣ n", "expected_truth": true}
+{"id": "heldout_36", "category": "nested", "theorem": "There is a natural number larger than every natural number.", "reference": "∃ n : ℕ, ∀ m : ℕ, n > m", "expected_truth": false}
+{"id": "heldout_37", "category": "nested", "theorem": "Every integer has an integer additive inverse.", "reference": "∀ n : ℤ, ∃ m : ℤ, n + m = 0", "expected_truth": true}
+{"id": "heldout_38", "category": "nested", "theorem": "For every pair of distinct rational numbers x and y with x less than y, there is a rational number strictly between them.", "reference": "∀ x y : ℚ, x ≠ y → x < y → ∃ z : ℚ, x < z ∧ z < y", "expected_truth": true}
+{"id": "heldout_39", "category": "nested", "theorem": "For every natural number there exists a smaller natural number.", "reference": "∀ n : ℕ, ∃ m : ℕ, m < n", "expected_truth": false}
+{"id": "heldout_40", "category": "nested", "theorem": "For every positive integer n there exists exactly one integer m such that m plus n is zero.", "reference": "∀ n : ℤ, n > 0 → ∃! m : ℤ, m + n = 0", "expected_truth": true}
+{"id": "heldout_41", "category": "negation", "theorem": "No real number has a negative square.", "reference": "¬ (∃ x : ℝ, x ^ 2 < 0)", "expected_truth": true}
+{"id": "heldout_42", "category": "negation", "theorem": "It is not the case that every integer equals itself.", "reference": "¬ (∀ x : ℤ, x = x)", "expected_truth": false}
+{"id": "heldout_43", "category": "negation", "theorem": "Not every natural number is even.", "reference": "¬ (∀ n : ℕ, Even n)", "expected_truth": true}
+{"id": "heldout_44", "category": "negation", "theorem": "There is no rational number whose double equals three.", "reference": "¬ (∃ q : ℚ, 2 * q = 3)", "expected_truth": false}
+{"id": "heldout_45", "category": "negation", "theorem": "For any two integers x and y, if x is less than y, then y is not less than x.", "reference": "∀ x y : ℤ, x < y → ¬ (y < x)", "expected_truth": true}
+{"id": "heldout_46", "category": "domains", "theorem": "Every natural number is equal to some integer after conversion to an integer.", "reference": "∀ n : ℕ, ∃ z : ℤ, (n : ℤ) = z", "expected_truth": true}
+{"id": "heldout_47", "category": "domains", "theorem": "Every integer equals the integer cast of some natural number.", "reference": "∀ z : ℤ, ∃ n : ℕ, z = (n : ℤ)", "expected_truth": false}
+{"id": "heldout_48", "category": "domains", "theorem": "For every nonzero rational number x, multiplying x by its reciprocal yields one.", "reference": "∀ x : ℚ, x ≠ 0 → x * x⁻¹ = 1", "expected_truth": true}
+{"id": "heldout_49", "category": "domains", "theorem": "Every real number is the square of a real number.", "reference": "∀ x : ℝ, ∃ y : ℝ, x = y ^ 2", "expected_truth": false}
+{"id": "heldout_50", "category": "domains", "theorem": "For every natural number n, its real-valued square is at least zero.", "reference": "∀ n : ℕ, (n : ℝ) ^ 2 ≥ 0", "expected_truth": true}

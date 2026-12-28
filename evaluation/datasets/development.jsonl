@@ -1,0 +1,20 @@
+{"id": "development_01", "category": "parity", "theorem": "The product of two odd natural numbers is odd.", "reference": "∀ m n : ℕ, Odd m → Odd n → Odd (m * n)", "expected_truth": true}
+{"id": "development_02", "category": "parity", "theorem": "Every even natural number has an even square.", "reference": "∀ n : ℕ, Even n → Even (n ^ 2)", "expected_truth": true}
+{"id": "development_03", "category": "nested", "theorem": "For every natural number, there exists a natural number greater than it.", "reference": "∀ n : ℕ, ∃ m : ℕ, m > n", "expected_truth": true}
+{"id": "development_04", "category": "parity", "theorem": "The sum of two even natural numbers is even.", "reference": "∀ m n : ℕ, Even m → Even n → Even (m + n)", "expected_truth": true}
+{"id": "development_05", "category": "divisibility", "theorem": "Every natural number divisible by six is divisible by three.", "reference": "∀ n : ℕ, 6 ∣ n → 3 ∣ n", "expected_truth": true}
+{"id": "development_06", "category": "divisibility", "theorem": "Every odd natural number is divisible by three.", "reference": "∀ n : ℕ, Odd n → 3 ∣ n", "expected_truth": false}
+{"id": "development_07", "category": "arithmetic", "theorem": "Adding zero to any natural number leaves it unchanged.", "reference": "∀ n : ℕ, n + 0 = n", "expected_truth": true}
+{"id": "development_08", "category": "arithmetic", "theorem": "Every natural number equals its square.", "reference": "∀ n : ℕ, n = n ^ 2", "expected_truth": false}
+{"id": "development_09", "category": "order", "theorem": "The square of every real number is nonnegative.", "reference": "∀ x : ℝ, 0 ≤ x ^ 2", "expected_truth": true}
+{"id": "development_10", "category": "order", "theorem": "All integers are nonnegative.", "reference": "∀ z : ℤ, 0 ≤ z", "expected_truth": false}
+{"id": "development_11", "category": "implication", "theorem": "If a natural number is divisible by 3 and divisible by 5, then it is divisible by 15.", "reference": "∀ n : ℕ, 3 ∣ n → 5 ∣ n → 15 ∣ n", "expected_truth": true}
+{"id": "development_12", "category": "implication", "theorem": "If a natural number is positive, then it exceeds one.", "reference": "∀ n : ℕ, n > 0 → n > 1", "expected_truth": false}
+{"id": "development_13", "category": "iff", "theorem": "A natural number is odd if and only if its square is odd.", "reference": "∀ n : ℕ, Odd n ↔ Odd (n ^ 2)", "expected_truth": true}
+{"id": "development_14", "category": "iff", "theorem": "An integer is positive if and only if it is nonzero.", "reference": "∀ z : ℤ, z > 0 ↔ z ≠ 0", "expected_truth": false}
+{"id": "development_15", "category": "existence", "theorem": "There exists a natural number greater than 15 that is divisible by 7.", "reference": "∃ n : ℕ, n > 15 ∧ 7 ∣ n", "expected_truth": true}
+{"id": "development_16", "category": "existence", "theorem": "There exists a unique natural number whose square is zero.", "reference": "∃! n : ℕ, n ^ 2 = 0", "expected_truth": true}
+{"id": "development_17", "category": "nested", "theorem": "For every natural number n, there exist natural numbers m and k such that m is greater than n and k is greater than m.", "reference": "∀ n : ℕ, ∃ m k : ℕ, m > n ∧ k > m", "expected_truth": true}
+{"id": "development_18", "category": "negation", "theorem": "No natural number is both odd and even.", "reference": "¬ (∃ n : ℕ, Odd n ∧ Even n)", "expected_truth": true}
+{"id": "development_19", "category": "negation", "theorem": "No integer has square one.", "reference": "¬ (∃ z : ℤ, z ^ 2 = 1)", "expected_truth": false}
+{"id": "development_20", "category": "domains", "theorem": "Some rational number lies strictly between zero and one.", "reference": "∃ q : ℚ, 0 < q ∧ q < 1", "expected_truth": true}

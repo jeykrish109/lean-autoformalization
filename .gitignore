@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Lean
+.lake/
+*.olean
+*.ilean
+lean-sandbox/projects/*.lean
+!lean-sandbox/projects/Projects.lean
+
+# Evaluation
+evaluation/results/
+
+# Backups
+.*-backup-*/
+
+# Models
+.cache/
+*.safetensors
+*.pt
+*.pth
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# System
+.DS_Store
+*.log

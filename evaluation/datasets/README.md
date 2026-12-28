@@ -1,0 +1,9 @@
+# Lean autoformalization pilot
+
+These are original draft examples for this project. The first five development rows follow the previous pilot order. Keep prompt examples and all development results out of held-out accuracy. The proposed held-out split uses five items per category and shares some mathematical patterns with development. It measures performance on new statements in familiar categories. Check for overlap with your own prompts and prior runs before freezing it. Have a second reviewer check English and Lean pairs before publishing accuracy numbers.
+
+From the project root run `python evaluation/benchmarks/check_references.py` with the existing Lean workspace. Use --data-only for a structural check without Lean. Each reference is a proposition and may intentionally be false. expected_truth is a manual annotation, not a proof. Only theorem is model input. Use IDs for joining results. No reference or category goes into prompts.
+
+Record unmodified compilation, statement fidelity by manual review, generation failures, timeouts and latency separately. For fidelity check quantifier scope, domains, assumptions, predicates and direction. Accept equivalent encodings such as divisibility and modulo zero. A converse added to a one-way claim changes the task even if both facts are true. Report both raw compilation and a separate common-import statement check. For raw generations keep the complete theorem head including any parameters when replacing proof bodies. Use the same Lean environment for each system. Archive original outputs and avoid evaluating untrusted Lean outside an isolated environment.
+
+Freeze prompts, code, budgets and the scoring rubric before held-out evaluation. Report how many attempts failed or were truncated. Do not use the system's own judge as ground truth.

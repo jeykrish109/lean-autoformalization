@@ -1,0 +1,35 @@
+{
+  "structured": {
+    "domain": "natural numbers",
+    "variables": [
+      {
+        "name": "m",
+        "type": "Nat"
+      },
+      {
+        "name": "n",
+        "type": "Nat"
+      }
+    ],
+    "quantifiers": [
+      "forall"
+    ],
+    "hypotheses": [
+      {
+        "name": "m",
+        "statement": "Odd m"
+      },
+      {
+        "name": "n",
+        "statement": "Odd n"
+      }
+    ],
+    "conclusion": "Odd (m * n)"
+  },
+  "codes": [
+    "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd n → Odd (m * n) := by\n  sorry",
+    "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand2 : ∀ m n : ℕ, Odd m → Odd n → Odd (m * n) := by\n  sorry",
+    "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand3 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd (m * n) := by\n  sorry",
+    "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand4 : ∀ m n : ℕ, Odd m → Odd (m * n) := by\n  sorry"
+  ]
+}

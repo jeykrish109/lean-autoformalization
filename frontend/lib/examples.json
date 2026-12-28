@@ -1,0 +1,1001 @@
+[
+  {
+    "theorem": "The product of two odd natural numbers is odd.",
+    "details": {
+      "initial_candidate_id": "cand1",
+      "eligible_count": 1,
+      "semantic_evidence": [
+        {
+          "candidate_id": "cand1",
+          "base_score": 105,
+          "backtranslation": "Given any natural numbers \\( m \\) and \\( n \\), if both \\( m \\) and \\( n \\) are odd, then their product \\( m * n \\) is also odd.",
+          "schema_result": {
+            "objects": [
+              "m",
+              "n"
+            ],
+            "variable_types": [
+              "nat",
+              "nat"
+            ],
+            "quantifiers": [
+              "forall"
+            ],
+            "assumptions": [
+              "odd m",
+              "odd n"
+            ],
+            "conclusion": "odd (m * n)",
+            "implication_direction": "forward",
+            "has_biconditional": false,
+            "has_negation": false,
+            "has_disjunction": false,
+            "has_conjunction": false,
+            "nested_quantifiers": []
+          },
+          "similarity": 0.9999999999999999,
+          "comparison": "quantifiers match; objects align; variable types match; assumptions align; conclusion matches; logical structure matches",
+          "label": null,
+          "reason": "Skipped optional judge: single eligible candidate, bounded check passed and high schema similarity.",
+          "issue": null,
+          "adjustment": 0
+        }
+      ],
+      "selection_reason": "Only one eligible candidate",
+      "structured": {
+        "domain": "natural numbers",
+        "variables": [
+          {
+            "name": "m",
+            "type": "Nat"
+          },
+          {
+            "name": "n",
+            "type": "Nat"
+          }
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "hypotheses": [
+          {
+            "name": "m",
+            "statement": "Odd m"
+          },
+          {
+            "name": "n",
+            "statement": "Odd n"
+          }
+        ],
+        "conclusion": "Odd (m * n)"
+      },
+      "best_candidate": {
+        "candidate_id": "cand1",
+        "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd n → Odd (m * n) := by\n  sorry",
+        "compiles": true,
+        "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "score": 105,
+        "parse_ok": true,
+        "typecheck_ok": true,
+        "uses_sorry": true,
+        "uses_admit": false,
+        "uses_axiom": false,
+        "has_trivial_assumption": false,
+        "domain_matches_expected": true,
+        "rejection_reasons": [],
+        "equivalence_cluster_id": "cluster_1",
+        "equivalence_cluster_size": 1
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand1",
+          "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd n → Odd (m * n) := by\n  sorry",
+          "compiles": true,
+          "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+          "stderr": "",
+          "score": 105,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [],
+          "equivalence_cluster_id": "cluster_1",
+          "equivalence_cluster_size": 1
+        }
+      ],
+      "semantic_match_score": 0.9999999999999999,
+      "semantic_match_reason": "quantifiers match; objects align; variable types match; assumptions align; conclusion matches; logical structure matches",
+      "backtranslation": "Given any natural numbers \\( m \\) and \\( n \\), if both \\( m \\) and \\( n \\) are odd, then their product \\( m * n \\) is also odd.",
+      "original_semantic_schema": {
+        "objects": [
+          "m",
+          "n"
+        ],
+        "variable_types": [
+          "nat",
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [
+          "odd m",
+          "odd n"
+        ],
+        "conclusion": "odd (m * n)",
+        "implication_direction": "forward",
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "backtranslation_semantic_schema": {
+        "objects": [
+          "m",
+          "n"
+        ],
+        "variable_types": [
+          "nat",
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [
+          "odd m",
+          "odd n"
+        ],
+        "conclusion": "odd (m * n)",
+        "implication_direction": "forward",
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "semantic_label": null,
+      "semantic_judge_reason": "Skipped optional judge: single eligible candidate, bounded check passed and high schema similarity.",
+      "equivalence_checks": [],
+      "equivalence_clusters": [
+        {
+          "cluster_id": "cluster_1",
+          "members": [
+            "cand1"
+          ],
+          "size": 1
+        }
+      ],
+      "counterexample_checks": [
+        {
+          "candidate_id": "cand1",
+          "tested": true,
+          "passed": true,
+          "reason": "No disagreement found within bounded search.",
+          "witness": null,
+          "checked_domain": "natural numbers",
+          "search_bound": 20
+        }
+      ],
+      "timings": {
+        "structure_extraction_ms": 8537.312,
+        "retrieval_ms": 0.014,
+        "candidate_generation_ms": 4.569,
+        "deduplication_ms": 0.146,
+        "lean_validation_ms": 9029.118,
+        "counterexample_testing_ms": 1.12,
+        "candidate_filtering_ms": 0.023,
+        "equivalence_checking_ms": 0.002,
+        "clustering_ms": 0.066,
+        "semantic_extraction_ms": 0.118,
+        "ranking_ms": 0.11,
+        "backtranslation_ms": 3275.788,
+        "backtranslation_schema_ms": 4743.451,
+        "semantic_comparison_ms": 0.159,
+        "total_ms": 25592.388
+      },
+      "candidate_sources": {
+        "cand1": [
+          1,
+          2
+        ]
+      },
+      "sampling_decision": {
+        "mode": "adaptive",
+        "requested_candidates": 0,
+        "max_new_tokens": 0,
+        "complexity_score": 2,
+        "reason": "Low structural complexity"
+      }
+    }
+  },
+  {
+    "theorem": "For every natural number, there exists a natural number greater than it.",
+    "details": {
+      "initial_candidate_id": "cand1",
+      "eligible_count": 1,
+      "semantic_evidence": [
+        {
+          "candidate_id": "cand1",
+          "base_score": 105,
+          "backtranslation": "For every natural number \\( n \\), there exists a natural number \\( m \\) such that \\( m \\) is greater than \\( n \\).",
+          "schema_result": {
+            "objects": [
+              "n"
+            ],
+            "variable_types": [
+              "nat"
+            ],
+            "quantifiers": [
+              "forall"
+            ],
+            "assumptions": [],
+            "conclusion": "∃ m : ℕ, m > n",
+            "implication_direction": null,
+            "has_biconditional": false,
+            "has_negation": false,
+            "has_disjunction": false,
+            "has_conjunction": false,
+            "nested_quantifiers": [
+              "exists"
+            ]
+          },
+          "similarity": 0.9699999999999999,
+          "comparison": "quantifiers match; objects align; variable types match; assumptions align; conclusion matches",
+          "label": null,
+          "reason": "Skipped optional judge: single eligible candidate, bounded check passed and high schema similarity.",
+          "issue": null,
+          "adjustment": 0
+        }
+      ],
+      "selection_reason": "Only one eligible candidate",
+      "structured": {
+        "domain": "Natural numbers",
+        "variables": [
+          {
+            "name": "n",
+            "type": "Nat"
+          }
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "hypotheses": [],
+        "conclusion": "∃ m : ℕ, m > n"
+      },
+      "best_candidate": {
+        "candidate_id": "cand1",
+        "lean_code": "import Mathlib.Data.Nat.Basic\n\ntheorem cand1 : ∀ n : ℕ, ∃ m : ℕ, m > n := by\n  sorry",
+        "compiles": true,
+        "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "score": 105,
+        "parse_ok": true,
+        "typecheck_ok": true,
+        "uses_sorry": true,
+        "uses_admit": false,
+        "uses_axiom": false,
+        "has_trivial_assumption": false,
+        "domain_matches_expected": true,
+        "rejection_reasons": [],
+        "equivalence_cluster_id": "cluster_1",
+        "equivalence_cluster_size": 1
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand1",
+          "lean_code": "import Mathlib.Data.Nat.Basic\n\ntheorem cand1 : ∀ n : ℕ, ∃ m : ℕ, m > n := by\n  sorry",
+          "compiles": true,
+          "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+          "stderr": "",
+          "score": 105,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [],
+          "equivalence_cluster_id": "cluster_1",
+          "equivalence_cluster_size": 1
+        }
+      ],
+      "semantic_match_score": 0.9699999999999999,
+      "semantic_match_reason": "quantifiers match; objects align; variable types match; assumptions align; conclusion matches",
+      "backtranslation": "For every natural number \\( n \\), there exists a natural number \\( m \\) such that \\( m \\) is greater than \\( n \\).",
+      "original_semantic_schema": {
+        "objects": [
+          "n"
+        ],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [],
+        "conclusion": "∃ m : ℕ, m > n",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "backtranslation_semantic_schema": {
+        "objects": [
+          "n"
+        ],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [],
+        "conclusion": "∃ m : ℕ, m > n",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": [
+          "exists"
+        ]
+      },
+      "semantic_label": null,
+      "semantic_judge_reason": "Skipped optional judge: single eligible candidate, bounded check passed and high schema similarity.",
+      "equivalence_checks": [],
+      "equivalence_clusters": [
+        {
+          "cluster_id": "cluster_1",
+          "members": [
+            "cand1"
+          ],
+          "size": 1
+        }
+      ],
+      "counterexample_checks": [
+        {
+          "candidate_id": "cand1",
+          "tested": true,
+          "passed": true,
+          "reason": "No disagreement found within bounded search.",
+          "witness": null,
+          "checked_domain": "Natural numbers",
+          "search_bound": 20
+        }
+      ],
+      "timings": {
+        "structure_extraction_ms": 5845.633,
+        "retrieval_ms": 0.01,
+        "candidate_generation_ms": 33765.422,
+        "deduplication_ms": 0.058,
+        "lean_validation_ms": 6469.311,
+        "counterexample_testing_ms": 0.406,
+        "candidate_filtering_ms": 0.01,
+        "equivalence_checking_ms": 0.002,
+        "clustering_ms": 0.032,
+        "semantic_extraction_ms": 0.066,
+        "ranking_ms": 0.068,
+        "backtranslation_ms": 1859.13,
+        "backtranslation_schema_ms": 4457.173,
+        "semantic_comparison_ms": 0.1,
+        "total_ms": 52397.929
+      },
+      "candidate_sources": {
+        "cand1": [
+          1
+        ]
+      },
+      "sampling_decision": {
+        "mode": "adaptive",
+        "requested_candidates": 6,
+        "max_new_tokens": 512,
+        "complexity_score": 3,
+        "reason": "Structural consistency checks failed"
+      }
+    }
+  },
+  {
+    "theorem": "There exists a unique natural number whose square is zero.",
+    "details": {
+      "initial_candidate_id": "cand1",
+      "eligible_count": 1,
+      "semantic_evidence": [
+        {
+          "candidate_id": "cand1",
+          "base_score": 100,
+          "backtranslation": "There exists exactly one natural number whose square is zero.",
+          "schema_result": {
+            "objects": [
+              "natural number"
+            ],
+            "variable_types": [
+              "nat"
+            ],
+            "quantifiers": [
+              "exists_unique"
+            ],
+            "assumptions": [],
+            "conclusion": "exists_unique natural number whose square is zero",
+            "implication_direction": null,
+            "has_biconditional": false,
+            "has_negation": false,
+            "has_disjunction": false,
+            "has_conjunction": false,
+            "nested_quantifiers": []
+          },
+          "similarity": 0.65,
+          "comparison": "quantifiers match; variable types match; assumptions align; logical structure matches",
+          "label": "Equivalent",
+          "reason": "The original statement and the backtranslated statement convey the same meaning in terms of existence and uniqueness of a natural number whose square is zero.",
+          "issue": null,
+          "adjustment": 0
+        }
+      ],
+      "selection_reason": "Only one eligible candidate",
+      "structured": {
+        "domain": "natural numbers",
+        "variables": [
+          {
+            "name": "n",
+            "type": "Nat"
+          }
+        ],
+        "quantifiers": [
+          "exists_unique"
+        ],
+        "hypotheses": [],
+        "conclusion": "n^2 = 0"
+      },
+      "best_candidate": {
+        "candidate_id": "cand1",
+        "lean_code": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Logic.ExistsUnique\n\ntheorem cand1 : ∃! n : ℕ, n^2 = 0 := by\n  sorry",
+        "compiles": true,
+        "stdout": "Candidate1.lean:4:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "score": 100,
+        "parse_ok": true,
+        "typecheck_ok": true,
+        "uses_sorry": true,
+        "uses_admit": false,
+        "uses_axiom": false,
+        "has_trivial_assumption": false,
+        "domain_matches_expected": true,
+        "rejection_reasons": [],
+        "equivalence_cluster_id": "cluster_1",
+        "equivalence_cluster_size": 1
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand1",
+          "lean_code": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Logic.ExistsUnique\n\ntheorem cand1 : ∃! n : ℕ, n^2 = 0 := by\n  sorry",
+          "compiles": true,
+          "stdout": "Candidate1.lean:4:8: warning: declaration uses `sorry`\n",
+          "stderr": "",
+          "score": 100,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [],
+          "equivalence_cluster_id": "cluster_1",
+          "equivalence_cluster_size": 1
+        }
+      ],
+      "semantic_match_score": 0.65,
+      "semantic_match_reason": "quantifiers match; variable types match; assumptions align; logical structure matches",
+      "backtranslation": "There exists exactly one natural number whose square is zero.",
+      "original_semantic_schema": {
+        "objects": [
+          "n"
+        ],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "exists_unique"
+        ],
+        "assumptions": [],
+        "conclusion": "n^2 = 0",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "backtranslation_semantic_schema": {
+        "objects": [
+          "natural number"
+        ],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "exists_unique"
+        ],
+        "assumptions": [],
+        "conclusion": "exists_unique natural number whose square is zero",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "semantic_label": "Equivalent",
+      "semantic_judge_reason": "The original statement and the backtranslated statement convey the same meaning in terms of existence and uniqueness of a natural number whose square is zero.",
+      "equivalence_checks": [],
+      "equivalence_clusters": [
+        {
+          "cluster_id": "cluster_1",
+          "members": [
+            "cand1"
+          ],
+          "size": 1
+        }
+      ],
+      "counterexample_checks": [
+        {
+          "candidate_id": "cand1",
+          "tested": false,
+          "passed": false,
+          "reason": "Unsupported term: n^2",
+          "witness": null,
+          "checked_domain": "natural numbers",
+          "search_bound": 20
+        }
+      ],
+      "timings": {
+        "structure_extraction_ms": 5794.835,
+        "retrieval_ms": 0.01,
+        "candidate_generation_ms": 3.353,
+        "deduplication_ms": 0.009,
+        "lean_validation_ms": 1612.53,
+        "counterexample_testing_ms": 0.059,
+        "candidate_filtering_ms": 0.008,
+        "equivalence_checking_ms": 0.002,
+        "clustering_ms": 0.031,
+        "semantic_extraction_ms": 0.055,
+        "ranking_ms": 0.057,
+        "backtranslation_ms": 890.246,
+        "backtranslation_schema_ms": 4042.82,
+        "semantic_comparison_ms": 0.077,
+        "semantic_judging_ms": 2187.662,
+        "total_ms": 14532.048
+      },
+      "candidate_sources": {
+        "cand1": [
+          1
+        ]
+      },
+      "sampling_decision": {
+        "mode": "adaptive",
+        "requested_candidates": 0,
+        "max_new_tokens": 0,
+        "complexity_score": 2,
+        "reason": "Low structural complexity"
+      }
+    }
+  },
+  {
+    "theorem": "No natural number is both odd and even.",
+    "details": {
+      "initial_candidate_id": "cand1",
+      "eligible_count": 1,
+      "semantic_evidence": [
+        {
+          "candidate_id": "cand1",
+          "base_score": 105,
+          "backtranslation": "For all natural numbers \\( n \\), it is not the case that \\( n \\) is both odd and even.",
+          "schema_result": {
+            "objects": [],
+            "variable_types": [
+              "nat"
+            ],
+            "quantifiers": [
+              "forall"
+            ],
+            "assumptions": [
+              "n is a natural number",
+              "n is either odd ∨ even"
+            ],
+            "conclusion": "forall natural numbers n , it is not the case that n is both odd ∧ even",
+            "implication_direction": null,
+            "has_biconditional": false,
+            "has_negation": true,
+            "has_disjunction": false,
+            "has_conjunction": true,
+            "nested_quantifiers": []
+          },
+          "similarity": 0.4533333333333333,
+          "comparison": "quantifiers match; variable types match; candidate introduces extra assumptions",
+          "label": null,
+          "reason": "Optional semantic evidence unavailable",
+          "issue": "semantic_judging: JSONDecodeError",
+          "adjustment": 0
+        }
+      ],
+      "selection_reason": "Only one eligible candidate",
+      "structured": {
+        "domain": "natural numbers",
+        "variables": [
+          {
+            "name": "n",
+            "type": "Nat"
+          }
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "hypotheses": [],
+        "conclusion": "¬ (Odd n ∧ Even n)"
+      },
+      "best_candidate": {
+        "candidate_id": "cand1",
+        "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ n : ℕ, ¬ (Odd n ∧ Even n) := by\n  sorry",
+        "compiles": true,
+        "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+        "stderr": "",
+        "score": 105,
+        "parse_ok": true,
+        "typecheck_ok": true,
+        "uses_sorry": true,
+        "uses_admit": false,
+        "uses_axiom": false,
+        "has_trivial_assumption": false,
+        "domain_matches_expected": true,
+        "rejection_reasons": [],
+        "equivalence_cluster_id": "cluster_1",
+        "equivalence_cluster_size": 1
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand1",
+          "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ n : ℕ, ¬ (Odd n ∧ Even n) := by\n  sorry",
+          "compiles": true,
+          "stdout": "Candidate1.lean:3:8: warning: declaration uses `sorry`\n",
+          "stderr": "",
+          "score": 105,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [],
+          "equivalence_cluster_id": "cluster_1",
+          "equivalence_cluster_size": 1
+        }
+      ],
+      "semantic_match_score": 0.4533333333333333,
+      "semantic_match_reason": "quantifiers match; variable types match; candidate introduces extra assumptions",
+      "backtranslation": "For all natural numbers \\( n \\), it is not the case that \\( n \\) is both odd and even.",
+      "original_semantic_schema": {
+        "objects": [
+          "n"
+        ],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [],
+        "conclusion": "¬ (odd n ∧ even n)",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": true,
+        "has_disjunction": false,
+        "has_conjunction": true,
+        "nested_quantifiers": []
+      },
+      "backtranslation_semantic_schema": {
+        "objects": [],
+        "variable_types": [
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [
+          "n is a natural number",
+          "n is either odd ∨ even"
+        ],
+        "conclusion": "forall natural numbers n , it is not the case that n is both odd ∧ even",
+        "implication_direction": null,
+        "has_biconditional": false,
+        "has_negation": true,
+        "has_disjunction": false,
+        "has_conjunction": true,
+        "nested_quantifiers": []
+      },
+      "semantic_label": null,
+      "semantic_judge_reason": "Optional semantic evidence unavailable",
+      "equivalence_checks": [],
+      "equivalence_clusters": [
+        {
+          "cluster_id": "cluster_1",
+          "members": [
+            "cand1"
+          ],
+          "size": 1
+        }
+      ],
+      "counterexample_checks": [
+        {
+          "candidate_id": "cand1",
+          "tested": true,
+          "passed": true,
+          "reason": "No disagreement found within bounded search.",
+          "witness": null,
+          "checked_domain": "natural numbers",
+          "search_bound": 20
+        }
+      ],
+      "timings": {
+        "structure_extraction_ms": 6735.376,
+        "retrieval_ms": 0.011,
+        "candidate_generation_ms": 3.597,
+        "deduplication_ms": 0.068,
+        "lean_validation_ms": 9054.427,
+        "counterexample_testing_ms": 0.182,
+        "candidate_filtering_ms": 0.01,
+        "equivalence_checking_ms": 0.002,
+        "clustering_ms": 0.029,
+        "semantic_extraction_ms": 0.062,
+        "ranking_ms": 0.047,
+        "backtranslation_ms": 1566.73,
+        "backtranslation_schema_ms": 4832.323,
+        "semantic_comparison_ms": 0.067,
+        "semantic_judging_ms": 2007.41,
+        "total_ms": 24200.66
+      },
+      "candidate_sources": {
+        "cand1": [
+          1
+        ]
+      },
+      "sampling_decision": {
+        "mode": "adaptive",
+        "requested_candidates": 0,
+        "max_new_tokens": 0,
+        "complexity_score": 2,
+        "reason": "Low structural complexity"
+      }
+    }
+  },
+  {
+    "theorem": "The product of two odd natural numbers is odd.",
+    "details": {
+      "structured": {
+        "domain": "natural numbers",
+        "variables": [
+          {
+            "name": "m",
+            "type": "Nat"
+          },
+          {
+            "name": "n",
+            "type": "Nat"
+          }
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "hypotheses": [
+          {
+            "name": "m",
+            "statement": "Odd m"
+          },
+          {
+            "name": "n",
+            "statement": "Odd n"
+          }
+        ],
+        "conclusion": "Odd (m * n)"
+      },
+      "best_candidate": {
+        "candidate_id": "cand1",
+        "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd n → Odd (m * n) := by\n  sorry",
+        "compiles": true,
+        "stdout": "lean_batch_4x6_o5vk/VerificationBatch.lean:3:8: warning: declaration uses `sorry`",
+        "stderr": "",
+        "score": 105,
+        "parse_ok": true,
+        "typecheck_ok": true,
+        "uses_sorry": true,
+        "uses_admit": false,
+        "uses_axiom": false,
+        "has_trivial_assumption": false,
+        "domain_matches_expected": true,
+        "rejection_reasons": [],
+        "equivalence_cluster_id": "cluster_1",
+        "equivalence_cluster_size": 1
+      },
+      "candidates": [
+        {
+          "candidate_id": "cand1",
+          "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand1 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd n → Odd (m * n) := by\n  sorry",
+          "compiles": true,
+          "stdout": "lean_batch_4x6_o5vk/VerificationBatch.lean:3:8: warning: declaration uses `sorry`",
+          "stderr": "",
+          "score": 105,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [],
+          "equivalence_cluster_id": "cluster_1",
+          "equivalence_cluster_size": 1
+        },
+        {
+          "candidate_id": "cand2",
+          "lean_code": "import Mathlib.Algebra.Ring.Parity\n\ntheorem cand3 : ∀ (m : ℕ) (n : ℕ), Odd m → Odd (m * n) := by\n  sorry",
+          "compiles": true,
+          "stdout": "lean_batch_4x6_o5vk/VerificationBatch.lean:6:8: warning: declaration uses `sorry`",
+          "stderr": "",
+          "score": 5,
+          "parse_ok": true,
+          "typecheck_ok": true,
+          "uses_sorry": true,
+          "uses_admit": false,
+          "uses_axiom": false,
+          "has_trivial_assumption": false,
+          "domain_matches_expected": true,
+          "rejection_reasons": [
+            "Bounded disagreement with extracted structure"
+          ],
+          "equivalence_cluster_id": "cluster_2",
+          "equivalence_cluster_size": 1
+        }
+      ],
+      "semantic_match_score": 0.6483333333333334,
+      "semantic_match_reason": "quantifiers match; objects align; variable types match",
+      "backtranslation": "Given any natural numbers \\( m \\) and \\( n \\), if both \\( m \\) and \\( n \\) are odd, then their product \\( m * n \\) is also odd.",
+      "original_semantic_schema": {
+        "objects": [
+          "m",
+          "n"
+        ],
+        "variable_types": [
+          "nat",
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [
+          "odd m",
+          "odd n"
+        ],
+        "conclusion": "odd (m * n)",
+        "implication_direction": "forward",
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": false,
+        "nested_quantifiers": []
+      },
+      "backtranslation_semantic_schema": {
+        "objects": [
+          "m",
+          "n"
+        ],
+        "variable_types": [
+          "nat",
+          "nat"
+        ],
+        "quantifiers": [
+          "forall"
+        ],
+        "assumptions": [
+          "both m",
+          "n are odd,"
+        ],
+        "conclusion": "their product m * n is also odd",
+        "implication_direction": "forward",
+        "has_biconditional": false,
+        "has_negation": false,
+        "has_disjunction": false,
+        "has_conjunction": true,
+        "nested_quantifiers": []
+      },
+      "semantic_label": "Equivalent",
+      "semantic_judge_reason": "The original statement and the backtranslated statement convey the same logical relationship between the properties of the numbers involved.",
+      "equivalence_checks": [],
+      "equivalence_clusters": [
+        {
+          "cluster_id": "cluster_1",
+          "members": [
+            "cand1"
+          ],
+          "size": 1
+        },
+        {
+          "cluster_id": "cluster_2",
+          "members": [
+            "cand2"
+          ],
+          "size": 1
+        }
+      ],
+      "counterexample_checks": [
+        {
+          "candidate_id": "cand1",
+          "tested": true,
+          "passed": true,
+          "reason": "No disagreement found within bounded search.",
+          "witness": null,
+          "checked_domain": "natural numbers",
+          "search_bound": 20
+        },
+        {
+          "candidate_id": "cand2",
+          "tested": true,
+          "passed": false,
+          "reason": "Found bounded semantic disagreement.",
+          "witness": {
+            "assignment": {
+              "m": 1,
+              "n": 0
+            },
+            "original_holds": true,
+            "candidate_holds": false
+          },
+          "checked_domain": "natural numbers",
+          "search_bound": 20
+        }
+      ],
+      "timings": {
+        "structure_extraction_ms": 8498.796,
+        "retrieval_ms": 0.022,
+        "candidate_generation_ms": 7.251,
+        "deduplication_ms": 0.416,
+        "lean_validation_ms": 6997.939,
+        "counterexample_testing_ms": 1.042,
+        "candidate_filtering_ms": 0.011,
+        "equivalence_checking_ms": 0.002,
+        "clustering_ms": 0.033,
+        "semantic_extraction_ms": 0.077,
+        "ranking_ms": 0.053,
+        "backtranslation_ms": 2402.017,
+        "backtranslation_schema_ms": 4524.336,
+        "semantic_comparison_ms": 0.174,
+        "semantic_judging_ms": 1906.195,
+        "total_ms": 24338.623
+      },
+      "candidate_sources": {
+        "cand1": [
+          1,
+          2
+        ],
+        "cand2": [
+          3,
+          4
+        ]
+      },
+      "sampling_decision": {
+        "mode": "adaptive",
+        "requested_candidates": 0,
+        "max_new_tokens": 0,
+        "complexity_score": 2,
+        "reason": "Low structural complexity"
+      }
+    }
+  }
+]
