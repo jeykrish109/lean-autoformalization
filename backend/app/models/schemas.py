@@ -63,6 +63,7 @@ class FormalizeRequest(BaseModel):
 class CandidateCheckResult(BaseModel):
     candidate_id: str
     lean_code: str
+    timed_out: bool = False
     compiles: bool
     stdout: str
     stderr: str

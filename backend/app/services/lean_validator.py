@@ -156,6 +156,7 @@ class LeanValidator:
                 CandidateCheckResult(
                     candidate_id=f"cand{index}",
                     lean_code=candidate,
+                    timed_out=completed.returncode == 124,
                     compiles=compiles,
                     stdout=completed.stdout,
                     stderr=completed.stderr,
@@ -232,6 +233,9 @@ class LeanValidator:
             domain_matches_expected=domain_matches_expected,
             has_undeclared_identifiers=has_undeclared_identifiers,
         )
+
+        if returncode == 124:
+            rejection_reasons = ["Verification timed out. Lean did not return a verdict."]
 
         return {
             "parse_ok": parse_ok,
@@ -375,8 +379,9 @@ class LeanValidator:
 
         known_names.update(self._extract_local_quantifier_names(remaining))
 
-        identifiers = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", remaining))
+        identifiers = set(re.findall(r"[^\W\d][\w']*", remaining))
         ignored = {
+            "ℕ", "ℤ", "ℝ", "ℚ",
             "Even",
             "Odd",
             "Prime",
@@ -413,7 +418,7 @@ class LeanValidator:
 
     def _extract_local_quantifier_names(self, proposition: str) -> set[str]:
         matches = re.findall(
-            r"(?:∀|∃|∃!|forall|exists|exists_unique)\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*[A-Za-zℕℤℝℚ]+)?\s*,",
+            r"(?:∀|∃|∃!|forall|exists|exists_unique)\s+([^\W\d][\w']*)\s*(?::\s*[A-Za-zℕℤℝℚ]+)?\s*,",
             proposition,
         )
         return set(matches)
@@ -527,6 +532,7 @@ theorem {theorem_name} : F1 → F2 := by
                 CandidateCheckResult(
                     candidate_id=candidate.candidate_id,
                     lean_code=candidate.lean_code,
+                    timed_out=candidate.timed_out,
                     compiles=candidate.compiles,
                     stdout=candidate.stdout,
                     stderr=candidate.stderr,

@@ -1,6 +1,7 @@
 export type Candidate = {
-  candidate_id:string; lean_code:string; compiles:boolean; stdout:string; stderr:string;
+  timed_out?:boolean; candidate_id:string; lean_code:string; compiles:boolean; stdout:string; stderr:string;
   score:number; uses_sorry:boolean; uses_admit:boolean; uses_axiom:boolean; rejection_reasons:string[];
+  soft_warnings?:string[]; ranking_points?:Record<string,number>;
   equivalence_cluster_id?:string; equivalence_cluster_size?:number;
 };
 export type Evidence = {candidate_id:string; base_score:number; similarity:number|null; adjustment:number;
@@ -8,6 +9,7 @@ export type Evidence = {candidate_id:string; base_score:number; similarity:numbe
 export type Output = {
   candidates:Candidate[]; best_candidate:Candidate|null; initial_candidate_id?:string|null;
   backtranslation?:string; structured:unknown; selection_reason?:string; semantic_evidence?:Evidence[];
+  candidate_origins?:Record<string,string[]>|null;
   candidate_sources?:Record<string,number[]>; timings?:Record<string,number>;
   counterexample_checks?:{candidate_id:string; tested:boolean; passed:boolean; reason:string; witness:unknown}[];
   equivalence_checks?:{candidate_a:string;candidate_b:string;relation:string}[];
@@ -26,6 +28,10 @@ export function decode(value:unknown, source:string, text=""):Run {
   const d=(record?.details??value) as Output;
   if(!Array.isArray(d?.candidates) || !d.candidates.every(c=>typeof c?.lean_code==="string" && typeof c?.candidate_id==="string" && Array.isArray(c?.rejection_reasons)))
     throw Error("Choose a pipeline record with candidates or a /formalize response.");
+  const strings=(v:unknown)=>Array.isArray(v)&&v.every(x=>typeof x==="string");
+  if(Object.values(d.candidate_origins||{}).some(v=>!strings(v))||
+     d.candidates.some(c=>c.soft_warnings!=null&&!strings(c.soft_warnings)))
+    throw Error("Invalid hybrid diagnostics.");
   for(const group of [d.counterexample_checks,d.equivalence_checks,d.semantic_evidence])
     if(group!=null && (!Array.isArray(group)||group.some(item=>!item||typeof item!=="object"))) throw Error("Invalid evidence list.");
   // Fail closed on imported nested values that cannot safely render as text.

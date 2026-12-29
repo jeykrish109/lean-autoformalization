@@ -37,3 +37,9 @@ evaluation/results/
 # System
 .DS_Store
 *.log
+
+# Temporary Lean workspaces
+lean-sandbox/projects/worker_*/
+lean-sandbox/projects/lean_*/
+lean-sandbox/projects/eval_*/
+lean-sandbox/projects/tmp*/

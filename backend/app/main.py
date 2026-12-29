@@ -8,6 +8,8 @@ from app.api.formalize import router as formalize_router
 
 
 from contextlib import asynccontextmanager
+import asyncio
+from app.services import lean_worker
 from app.services.formalizer import Formalizer
 
 
@@ -15,8 +17,10 @@ from app.services.formalizer import Formalizer
 async def lifespan(app):
     app.state.engine = Formalizer()
     try:
+        await asyncio.to_thread(lean_worker.warmup, app.state.engine.lean_validator.workspace_dir)
         yield
     finally:
+        lean_worker.close()
         del app.state.engine
 
 

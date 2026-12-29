@@ -38,3 +38,10 @@ test("formalize request and API error",async t=>{
  mock.mock.mockImplementation(async()=>new Response("bad request",{status:422}));
  await assert.rejects(post("/formalize",data,signal),/422/);
 });
+
+test("hybrid sources and warnings",()=>{
+ const c={candidate_id:"cand1",lean_code:"example",rejection_reasons:[],soft_warnings:["review"]};
+ const data={candidates:[c],candidate_origins:{cand1:["fewshot","structured"]}};
+ assert.equal(decode(data,"test").details.candidates[0].soft_warnings[0],"review");
+ assert.throws(()=>decode({...data,candidate_origins:{cand1:[{}]}},"test"));
+});

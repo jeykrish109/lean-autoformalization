@@ -50,7 +50,7 @@ class BatchCompiler:
         r"^(?P<filename>.+?\.lean):"
         r"(?P<line>\d+):"
         r"(?P<column>\d+):\s*"
-        r"(?P<severity>error|warning|info):\s*"
+        r"(?P<severity>error|warning|info)(?:\([^)]*\)|\[[^]]*\])?:\s*"
         r"(?P<message>.*)$"
     )
 
@@ -286,6 +286,11 @@ class BatchCompiler:
             for diagnostic in diagnostics
         )
 
+        # Recover mixed batches only with an explicit diagnostic for each declaration.
+        error_count = sum(d.severity == "error" for d in diagnostics)
+        partial = (completed.returncode == 1 and not completed.stderr.strip()
+                   and error_count > 0 and error_count == len(re.findall(
+                       r"(?m):\s*error(?:\([^)]*\)|\[[^]]*\])?:", completed.stdout)))
         if global_error:
             return BatchCompilationResult(
                 results={},
@@ -312,7 +317,11 @@ class BatchCompiler:
                 for diagnostic in candidate_diagnostics
             )
 
-            if completed.returncode != 0 or has_error:
+            confirmed = any(
+                d.severity == "warning" and "declaration uses `sorry`" in d.message
+                for d in candidate_diagnostics
+            )
+            if completed.returncode and not (partial and (has_error or confirmed)):
                 fallback_indices.add(index)
                 continue
 
@@ -323,7 +332,7 @@ class BatchCompiler:
 
             results[index] = subprocess.CompletedProcess(
                 args=completed.args,
-                returncode=0,
+                returncode=int(has_error),
                 stdout=candidate_output,
                 stderr="",
             )
@@ -341,8 +350,8 @@ class BatchCompiler:
         timeout: float = 120.0,
     ) -> subprocess.CompletedProcess[str]:
 
-        from app.services.lean_process import execute
-        return execute(source, workspace_dir, filename, timeout)
+        from app.services.lean_worker import compile_source
+        return compile_source(source, workspace_dir, filename, timeout)
 
     def execute_batch(
         self,

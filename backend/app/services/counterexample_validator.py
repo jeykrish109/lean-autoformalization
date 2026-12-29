@@ -107,7 +107,9 @@ class CounterexampleValidator:
                         candidate_id=candidate.candidate_id,
                         tested=False,
                         passed=False,
-                        reason="Skipped counterexample search: candidate does not compile.",
+                        reason=("Skipped counterexample search: verification timed out."
+                                if candidate.timed_out else
+                                "Skipped counterexample search: candidate does not compile."),
                         witness=None,
                         checked_domain=structured.domain,
                         search_bound=bound,
@@ -433,6 +435,8 @@ class CounterexampleValidator:
     
     def eval_term(self, term: Term, assignment: dict[str, int]) -> int:
         if isinstance(term, VarTerm):
+            if term.name not in assignment:
+                raise ValueError(f"Unbound variable in bounded evaluation: {term.name}")
             return assignment[term.name]
 
         if isinstance(term, ConstTerm):
