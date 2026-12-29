@@ -7,6 +7,9 @@ from app.services.ranking import CandidateRanker
 from app.services.semantic_ranking import LABEL_POINTS, collect
 
 
+SCHEMA_WEIGHT = 2  # evaluation/benchmarks/calibrate_schema.py
+
+
 def explicit_domain_points(text, code):
     """A conservative cue for a single numeric domain and a leading typed binder."""
     domains = set()
@@ -70,13 +73,15 @@ def judge_pool(ranked, origins, validator, timer, text, original):
     direct = next((c for c in eligible if "fewshot" in origins.get(c.candidate_id, [])), None)
     if direct is not None and direct not in shortlist:
         shortlist[-1] = direct
+    if hasattr(validator, "warm_shortlist"):
+        validator.warm_shortlist(text, shortlist, timer)
     evidence, updated = [], []
     for c in shortlist:
         e = collect(validator, timer, text, original, c, False, judge_first=True)
         evidence.append(e)
         # Judge against English independently. The schema comparison uses extraction.
         judge = LABEL_POINTS.get(e.label, 0)
-        schema = 0 if e.similarity is None else round(4 * (e.similarity - 0.5))
+        schema = 0 if e.similarity is None else round(SCHEMA_WEIGHT * (e.similarity - 0.5))
         e.adjustment = judge + schema
         updated.append(c.model_copy(update={
             "score": c.score + e.adjustment,

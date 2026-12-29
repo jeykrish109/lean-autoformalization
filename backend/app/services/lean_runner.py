@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-import subprocess
 
 from app.models.schemas import VerificationRequest, VerificationResponse
 
@@ -21,16 +20,8 @@ class LeanRunner:
                 f"Lean workspace not found at {self.workspace_dir}"
             )
 
-        proof_path = self.workspace_dir / payload.filename
-        proof_path.write_text(payload.code, encoding="utf-8")
-
-        result = subprocess.run(
-            ["lake", "env", "lean", payload.filename],
-            cwd=self.workspace_dir,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        from app.services.lean_process import execute
+        result = execute(payload.code, self.workspace_dir, payload.filename)
 
         return VerificationResponse(
             success=result.returncode == 0,

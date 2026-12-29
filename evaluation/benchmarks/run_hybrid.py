@@ -32,14 +32,14 @@ def audit(folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["pilot", "development", "heldout"])
+    parser.add_argument("split", choices=["pilot", "development", "heldout", "fresh"])
     parser.add_argument("--run")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--dry-run", action="store_true")
     action.add_argument("--summarize", action="store_true")
     args = parser.parse_args()
-    dataset = "heldout" if args.split == "heldout" else "development"
-    count = {"pilot": 1, "development": 20, "heldout": 50}[args.split]
+    dataset = "development" if args.split == "pilot" else args.split
+    count = {"pilot": 1, "development": 20, "heldout": 50, "fresh": 8}[args.split]
     name = args.run or "hybrid_" + args.split
     if not name.startswith("hybrid_"):
         parser.error("Use a new name starting with hybrid_")

@@ -1,3 +1,4 @@
+import logging
 from contextlib import contextmanager
 from time import perf_counter
 from typing import Iterator
@@ -12,7 +13,7 @@ class PipelineTimingTracker:
     @contextmanager
     def measure_stage(self, stage_name: str) -> Iterator[None]:
         stage_start_time = perf_counter()
-        print(f"[START] {stage_name}", flush=True)
+        logging.getLogger(__name__).info(f"[START] {stage_name}")
 
         try:
             yield
@@ -24,9 +25,8 @@ class PipelineTimingTracker:
                 + elapsed_ms
             )
 
-            print(
-                f"[END] {stage_name}: {elapsed_ms:.2f} ms",
-                flush=True,
+            logging.getLogger(__name__).info(
+                f"[END] {stage_name}: {elapsed_ms:.2f} ms"
             )
 
     def get_timings(self) -> dict[str, float]:

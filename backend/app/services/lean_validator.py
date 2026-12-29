@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from app.services.binders import ALIASES, PREFIX, parse_binders
 from app.services.lean_import_resolver import LeanImportResolver
@@ -115,9 +116,8 @@ class LeanValidator:
                 and candidate.startswith("import Mathlib.")
                 and should_retry_import(candidate, completed)
             ):
-                print(
-                    f"[IMPORT FALLBACK] {filename}",
-                    flush=True,
+                logging.getLogger(__name__).info(
+                    f"[IMPORT FALLBACK] {filename}"
                 )
 
                 _, _, remaining_code = candidate.partition("\n")
@@ -175,16 +175,7 @@ class LeanValidator:
         return results
 
     def typecheck_candidate(self, filename: str, code: str) -> subprocess.CompletedProcess[str]:
-        file_path = self.workspace_dir / filename
-        file_path.write_text(code, encoding="utf-8")
-
-        return subprocess.run(
-            ["lake", "env", "lean", filename],
-            cwd=self.workspace_dir,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        return self.batch_compiler.execute_source(code, self.workspace_dir, filename)
 
     def score_candidate(
         self,
@@ -364,64 +355,8 @@ class LeanValidator:
         name_a: str,
         name_b: str,
     ) -> dict:
-        prop_a = self.extract_proposition(code_a)
-        prop_b = self.extract_proposition(code_b)
-
-        if self._proposition_has_free_identifiers(prop_a) or self._proposition_has_free_identifiers(prop_b):
-            return {
-                "candidate_a": name_a,
-                "candidate_b": name_b,
-                "forward_proved": False,
-                "backward_proved": False,
-                "equivalent": False,
-                "stdout": "",
-                "stderr": "Skipped equivalence check: proposition contains undeclared identifiers.",
-                "relation": "invalid",
-            }
-
-        forward_result = self.check_implication(
-            prop_a,
-            prop_b,
-            f"{name_a}_to_{name_b}",
-            f"Forward_{name_a}_{name_b}.lean",
-        )
-        backward_result = self.check_implication(
-            prop_b,
-            prop_a,
-            f"{name_b}_to_{name_a}",
-            f"Backward_{name_a}_{name_b}.lean",
-        )
-
-        forward_proved = forward_result.returncode == 0
-        backward_proved = backward_result.returncode == 0
-        equivalent = forward_proved and backward_proved
-
-        if forward_proved and backward_proved:
-            relation = "equivalent"
-        elif forward_proved:
-            relation = f"{name_a}_stronger"
-        elif backward_proved:
-            relation = f"{name_b}_stronger"
-        else:
-            relation = "unrelated"
-
-        combined_stdout = (
-            f"[forward]\n{forward_result.stdout}\n[backward]\n{backward_result.stdout}"
-        )
-        combined_stderr = (
-            f"[forward]\n{forward_result.stderr}\n[backward]\n{backward_result.stderr}"
-        )
-
-        return {
-            "candidate_a": name_a,
-            "candidate_b": name_b,
-            "forward_proved": forward_proved,
-            "backward_proved": backward_proved,
-            "equivalent": equivalent,
-            "stdout": combined_stdout,
-            "stderr": combined_stderr,
-            "relation": relation,
-        }
+        from app.services.pairs import compare
+        return compare(self, [(name_a, name_b, code_a, code_b)])[0].model_dump()
 
     def _proposition_has_free_identifiers(self, proposition: str) -> bool:
         return bool(self._extract_free_identifiers(proposition, set()))
@@ -487,41 +422,12 @@ class LeanValidator:
         self,
         candidates: list[CandidateCheckResult],
     ) -> list[CandidateEquivalenceResult]:
-        results: list[CandidateEquivalenceResult] = []
-        valid_candidates = [
-            candidate
-            for candidate in candidates
-            if candidate.compiles
-            and candidate.domain_matches_expected
-            and not candidate.has_trivial_assumption
-        ]
-
-        for i in range(len(valid_candidates)):
-            for j in range(i + 1, len(valid_candidates)):
-                cand_a = valid_candidates[i]
-                cand_b = valid_candidates[j]
-
-                check = self.check_candidate_equivalence(
-                    cand_a.lean_code,
-                    cand_b.lean_code,
-                    cand_a.candidate_id,
-                    cand_b.candidate_id,
-                )
-
-                results.append(
-                    CandidateEquivalenceResult(
-                        candidate_a=check["candidate_a"],
-                        candidate_b=check["candidate_b"],
-                        forward_proved=check["forward_proved"],
-                        backward_proved=check["backward_proved"],
-                        equivalent=check["equivalent"],
-                        stdout=check["stdout"],
-                        stderr=check["stderr"],
-                        relation=check["relation"],
-                    )
-                )
-
-        return results
+        from itertools import combinations
+        from app.services.pairs import compare
+        valid = [c for c in candidates if c.compiles and c.domain_matches_expected
+                 and not c.has_trivial_assumption]
+        return compare(self, [(a.candidate_id, b.candidate_id, a.lean_code, b.lean_code)
+                              for a, b in combinations(valid, 2)])
 
     def check_implication(self, prop_a: str, prop_b: str, theorem_name: str, filename: str) -> subprocess.CompletedProcess[str]:
 

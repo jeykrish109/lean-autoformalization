@@ -1,6 +1,6 @@
+import logging
 import re
 import subprocess
-from tempfile import TemporaryDirectory
 from dataclasses import dataclass
 from collections import defaultdict
 from bisect import bisect_right
@@ -341,52 +341,9 @@ class BatchCompiler:
         timeout: float = 120.0,
     ) -> subprocess.CompletedProcess[str]:
 
-        workspace_dir = workspace_dir.resolve()
+        from app.services.lean_process import execute
+        return execute(source, workspace_dir, filename, timeout)
 
-        with TemporaryDirectory(
-            dir=workspace_dir,
-            prefix="lean_batch_",
-        ) as temporary_dir:
-
-            source_path = Path(temporary_dir) / filename
-
-            source_path.write_text(
-                source,
-                encoding="utf-8",
-            )
-
-            relative_path = source_path.relative_to(
-                workspace_dir
-            )
-
-            command = [
-                "lake",
-                "env",
-                "lean",
-                str(relative_path),
-            ]
-
-            try:
-                return subprocess.run(
-                    command,
-                    cwd=workspace_dir,
-                    capture_output=True,
-                    text=True,
-                    timeout=timeout,
-                    check=False,
-                )
-
-            except subprocess.TimeoutExpired:
-                return subprocess.CompletedProcess(
-                    args=command,
-                    returncode=124,
-                    stdout="",
-                    stderr=(
-                        f"Lean compilation timed out "
-                        f"after {timeout} seconds."
-                    ),
-                )
-            
     def execute_batch(
         self,
         batch: CompilationBatch,
@@ -402,6 +359,12 @@ class BatchCompiler:
             filename=filename,
             timeout=timeout,
         )
+
+        if completed.returncode == 124:
+            return BatchCompilationResult(
+                results={entry.candidate_index: completed for entry in batch.entries},
+                fallback_indices=set(),
+            )
 
         return self.reconstruct_results(
             batch,
@@ -422,10 +385,9 @@ class BatchCompiler:
 
         for imports, entries in groups.items():
 
-            print(
+            logging.getLogger(__name__).info(
                 f"[BATCH] Candidates: {len(entries)} | "
-                f"Imports: {imports}",
-                flush=True,
+                f"Imports: {imports}"
             )
 
             if len(entries) == 1:
@@ -462,9 +424,8 @@ class BatchCompiler:
                 if index not in batch_result.fallback_indices:
                     continue
 
-                print(
-                    f"[BATCH FALLBACK] Candidate {index}",
-                    flush=True,
+                logging.getLogger(__name__).info(
+                    f"[BATCH FALLBACK] Candidate {index}"
                 )
 
                 results[index] = self.execute_source(

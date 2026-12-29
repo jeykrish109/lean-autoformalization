@@ -61,7 +61,7 @@ hybrid_audit.csv. An output with warnings needs particular attention during revi
 A single explicit numeric domain and the leading binder contribute +5 or -5.
 Agreement of the two generators after deduplication adds 2. Cluster support adds
 up to 2. The English judge uses the existing label weights and schema similarity
-contributes at most 2 points in either direction. These are initial heuristics.
+contributes at most 1 point in either direction. These are initial heuristics.
 Up to three eligible candidates receive semantic scoring, reserving a slot for
 the eligible direct candidate. Only shortlisted candidates can win. Extraction
 is still required. A surviving candidate can still misrepresent the input.

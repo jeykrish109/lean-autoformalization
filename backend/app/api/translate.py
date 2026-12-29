@@ -1,16 +1,17 @@
-from fastapi import APIRouter, HTTPException
-
-
+from fastapi import APIRouter, Request, HTTPException
 from app.models.schemas import TranslationRequest, TranslationResponse
-from app.services.translator import Translator
+from app.services.hybrid import DirectGenerator, direct_candidate
 
 router = APIRouter()
-translator = Translator()
 
 
-@router.post("/translate", response_model = TranslationResponse)
-def translate(payload: TranslationRequest):
+@router.post("/translate", response_model=TranslationResponse)
+def translate(payload: TranslationRequest, request: Request):
+    if payload.proof_sketch:
+        raise HTTPException(422, "Translation accepts statements only")
+    engine = request.app.state.engine
+    raw = DirectGenerator(engine.tokenizer, engine.model).generate(payload.theorem)
     try:
-        return translator.translate(payload)
-    except Exception as e:
-        raise HTTPException(status_code = 500, detail = str(e)) from e
+        return TranslationResponse(lean_code=direct_candidate(raw))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc

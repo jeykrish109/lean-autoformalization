@@ -6,7 +6,7 @@ class VerificationRequest(BaseModel):
     code: str = Field(..., description="Lean source code to verify.")
     filename: str = Field(
         default="TmpProof.lean",
-        pattern=r"^[A-Za-z0-9_.-]+\.lean$",
+        pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*\.lean$",
         description="Target Lean filename inside the sandbox project.",
     )
 

@@ -1,14 +1,26 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.translate import router as translate_router
-from app.api.prove import router as prove_router
 from app.api.verify import router as verify_router
 from app.api.formalize import router as formalize_router
 
 
 
 
-app = FastAPI(title="Lean Proof Platform API")
+from contextlib import asynccontextmanager
+from app.services.formalizer import Formalizer
+
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.engine = Formalizer()
+    try:
+        yield
+    finally:
+        del app.state.engine
+
+
+app = FastAPI(title="Lean Proof Platform API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -21,7 +33,6 @@ app.add_middleware(
 )
 app.include_router(verify_router)
 app.include_router(translate_router)
-app.include_router(prove_router)
 app.include_router(formalize_router)
 
 

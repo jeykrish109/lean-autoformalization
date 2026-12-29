@@ -1,0 +1,8 @@
+{"id":"fresh_01","category":"integer","theorem":"For every integer, subtracting three and then adding three returns the original integer.","reference":"∀ z : ℤ, z - 3 + 3 = z"}
+{"id":"fresh_02","category":"parity","theorem":"The sum of an odd natural number and an even natural number is odd.","reference":"∀ m n : ℕ, Odd m → Even n → Odd (m + n)"}
+{"id":"fresh_03","category":"divisibility","theorem":"Every natural number divisible by 14 is divisible by 7.","reference":"∀ n : ℕ, 14 ∣ n → 7 ∣ n"}
+{"id":"fresh_04","category":"order","theorem":"Every rational number less than two is less than five.","reference":"∀ q : ℚ, q < 2 → q < 5"}
+{"id":"fresh_05","category":"negation","theorem":"No integer is both greater than eight and less than four.","reference":"¬ (∃ z : ℤ, z > 8 ∧ z < 4)"}
+{"id":"fresh_06","category":"existence","theorem":"For every real number there is a real number strictly smaller than it.","reference":"∀ x : ℝ, ∃ y : ℝ, y < x"}
+{"id":"fresh_07","category":"parity","theorem":"Every odd natural number has an even cube.","reference":"∀ n : ℕ, Odd n → Even (n ^ 3)"}
+{"id":"fresh_08","category":"order","theorem":"There exists a natural number strictly between twelve and thirteen.","reference":"∃ n : ℕ, 12 < n ∧ n < 13"}

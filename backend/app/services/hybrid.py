@@ -1,3 +1,4 @@
+from app.services.inference import generate
 """Direct Lean generation for hybrid mode. Keep the benchmark prompt frozen."""
 import re
 
@@ -54,20 +55,7 @@ class DirectGenerator:
         return messages + [user]
 
     def generate(self, theorem):
-        import torch
-
-        prompt = self.tokenizer.apply_chat_template(
-            self.build_messages(theorem), tokenize=False, add_generation_prompt=True
-        )
-        inputs = self.tokenizer([prompt], return_tensors="pt").to(self.model.device)
-        with torch.inference_mode():
-            ids = self.model.generate(
-                **inputs, max_new_tokens=256, do_sample=False,
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
-        return self.tokenizer.decode(
-            ids[0][inputs.input_ids.shape[1]:], skip_special_tokens=True
-        ).strip()
+        return generate(self, [self.build_messages(theorem)], 256)[0]
 
 
 def direct_candidate(raw):

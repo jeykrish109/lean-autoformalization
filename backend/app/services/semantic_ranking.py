@@ -55,6 +55,8 @@ def rerank(ranked, checks, validator, timer, text, original, mode):
     skip = mode == "adaptive" and len(eligible) == 1 and eligible[0].candidate_id in passed
     # Bound the cost for future generators that produce more than three alternatives.
     shortlist = eligible[:3]
+    if hasattr(validator, "warm_shortlist"):
+        validator.warm_shortlist(text, shortlist, timer)
     evidence = [collect(validator, timer, text, original, c, skip) for c in shortlist]
     if len(shortlist) == 1:
         return ranked, evidence, "Only one eligible candidate"

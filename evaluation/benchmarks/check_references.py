@@ -38,7 +38,7 @@ def main():
         source = Path(d) / "References.lean"
         source.write_text("\n".join(lines)+"\n", encoding="utf8")
         print("Checking 70 Lean propositions. Line 4 is development_01, line 24 is heldout_01.",flush=True)
-        subprocess.run(["lake","env","lean",str(source.relative_to(project))],cwd=project,check=True)
+        subprocess.run(["lake","env","lean",str(source.relative_to(project))],cwd=project,timeout=300,check=True)
     print("All 70 reference propositions elaborated.")
 if __name__=="__main__":
     main()

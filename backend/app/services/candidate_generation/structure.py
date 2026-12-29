@@ -1,3 +1,5 @@
+import logging
+from app.services.inference import generate
 from app.services.model_json import decode_model_json
 from app.services.diversity import interleave
 from itertools import combinations, permutations
@@ -57,7 +59,7 @@ class CandidateStructureMixin:
             except (ValueError, KeyError, TypeError, AttributeError) as exc:
                 if attempt:
                     raise ValueError("Invalid required structure after two attempts") from exc
-                print("[STRUCTURE RETRY] Invalid model output", flush=True)
+                logging.getLogger(__name__).info("[STRUCTURE RETRY] Invalid model output")
                 messages[0]["content"] += " Return a single compact complete JSON object. Double-quote keys and strings."
 
         structured = self._normalize_structured_theorem(parsed)
@@ -65,10 +67,7 @@ class CandidateStructureMixin:
         return finalize_structure(theorem_text, repaired)
 
     def _generate_structure_text(self, messages, budget):
-        text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = self.tokenizer([text], return_tensors="pt").to(self.model.device)
-        ids = self.model.generate(**inputs, max_new_tokens=budget, do_sample=False)
-        return self.tokenizer.decode(ids[0][len(inputs.input_ids[0]):], skip_special_tokens=True).strip()
+        return generate(self, [messages], budget)[0]
 
     def generate(
         self,
@@ -144,18 +143,7 @@ class CandidateStructureMixin:
             {"role": "user", "content": f"Statement: {theorem_text}\nMaximum candidates: {num_candidates}"},
         ]
 
-        rendered = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        model_inputs = self.tokenizer([rendered], return_tensors="pt").to(self.model.device)
-        generated_ids = self.model.generate(
-            **model_inputs,
-            max_new_tokens=max_new_tokens,
-            do_sample=True,
-            temperature=0.8,
-            top_p=0.95,
-        )
-
-        output_ids = generated_ids[0][len(model_inputs.input_ids[0]):]
-        raw_text = self.tokenizer.decode(output_ids, skip_special_tokens=True).strip()
+        raw_text = generate(self, [messages], max_new_tokens, sample=True)[0]
         json_text = self._clean_json_text(raw_text)
         data = decode_model_json(json_text, list)
 
@@ -236,12 +224,11 @@ class CandidateStructureMixin:
                 )
             )
 
-        print(
+        logging.getLogger(__name__).info(
             f"[SAMPLING] Mode: {sampling_mode} | "
             f"Candidates: {budget.num_candidates} | "
             f"Token budget: {budget.max_new_tokens} | "
-            f"Reason: {budget.reason}",
-            flush=True,
+            f"Reason: {budget.reason}"
         )
 
         sampled_candidates: list[StructuredTheorem] = []
@@ -254,14 +241,11 @@ class CandidateStructureMixin:
                     max_new_tokens=budget.max_new_tokens,
                 )
             except (ValueError, TypeError, KeyError) as exc:
-                print(
-                    f"[SAMPLING ERROR] {exc}",
-                    flush=True,
+                logging.getLogger(__name__).info(
+                    f"[SAMPLING ERROR] {exc}"
                 )
 
         for structured in sampled_candidates:
-            print("STRUCTURED CANDIDATE:")
-            print(structured.model_dump())
             add_candidate(structured)
 
         expanded_candidates: list[StructuredTheorem] = []

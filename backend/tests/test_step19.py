@@ -12,7 +12,6 @@ from app.services.formalizer import Formalizer
 from app.services.lean_validator import LeanValidator
 from app.services.model_json import decode_model_json, parse_judgment
 from app.services.ranking import CandidateRanker
-from app.services.retriever import Retriever
 from app.services.semantic_validator import SemanticValidator
 
 
@@ -73,7 +72,6 @@ class Step19(unittest.TestCase):
         f.candidate_generator = Mock()
         f.candidate_generator.extract_structure.return_value = self.s
         f.candidate_generator.generate.return_value = codes
-        f.retriever = Retriever()
         f.lean_validator = self.lean
         f.counterexample_validator = CounterexampleValidator()
         if not use_checks:

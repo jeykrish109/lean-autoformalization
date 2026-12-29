@@ -1,0 +1,224 @@
+[
+  [
+    {
+      "case": "development_01",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.9999999999999999,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_02",
+      "candidate": "cand1",
+      "base": 99,
+      "similarity": 0.5750000000000001,
+      "faithful": true
+    },
+    {
+      "case": "development_02",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.5750000000000001,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_03",
+      "candidate": "cand1",
+      "base": 115,
+      "similarity": 0.9699999999999999,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_04",
+      "candidate": "cand1",
+      "base": 113,
+      "similarity": 0.45,
+      "faithful": false
+    },
+    {
+      "case": "development_04",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.9999999999999999,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_05",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.31166666666666665,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_06",
+      "candidate": "cand1",
+      "base": 113,
+      "similarity": 0.0,
+      "faithful": true
+    },
+    {
+      "case": "development_06",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.7999999999999999,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_07",
+      "candidate": "cand1",
+      "base": 115,
+      "similarity": 0.8999999999999999,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_08",
+      "candidate": "cand1",
+      "base": 113,
+      "similarity": 0.8444444444444443,
+      "faithful": true
+    },
+    {
+      "case": "development_08",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.8444444444444443,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_09",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.78,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_10",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.55,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_11",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.4133333333333333,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_12",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.7133333333333333,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_13",
+      "candidate": "cand1",
+      "base": 113,
+      "similarity": 0.5761538461538462,
+      "faithful": true
+    },
+    {
+      "case": "development_13",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.0,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_14",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.45454545454545453,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_15",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.37333333333333335,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_16",
+      "candidate": "cand1",
+      "base": 113,
+      "similarity": 0.7166666666666667,
+      "faithful": true
+    },
+    {
+      "case": "development_16",
+      "candidate": "cand2",
+      "base": 113,
+      "similarity": 0.65,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_17",
+      "candidate": "cand1",
+      "base": 115,
+      "similarity": 0.7088235294117647,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_18",
+      "candidate": "cand2",
+      "base": 105,
+      "similarity": 0.4533333333333333,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_19",
+      "candidate": "cand2",
+      "base": 93,
+      "similarity": 0.4311111111111111,
+      "faithful": true
+    }
+  ],
+  [
+    {
+      "case": "development_20",
+      "candidate": "cand2",
+      "base": 99,
+      "similarity": 0.6627272727272728,
+      "faithful": true
+    }
+  ]
+]

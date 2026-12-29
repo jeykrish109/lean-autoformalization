@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 from app.services.hybrid_ranking import judge_pool, score_pool
@@ -9,7 +10,6 @@ from app.services.candidate_generator import CandidateGenerator
 from app.services.counterexample_validator import CounterexampleValidator
 from app.services.lean_validator import LeanValidator
 from app.services.ranking import CandidateRanker
-from app.services.retriever import Retriever
 from app.services.semantic_validator import SemanticValidator
 from app.services.pipeline_timing import PipelineTimingTracker
 from app.services.candidate_dedup import group_candidates
@@ -27,16 +27,13 @@ class Formalizer:
             torch_dtype="auto",
             device_map="auto",
         )
-        print("Model device:", self.model.device)
-        print("Model dtype:", self.model.dtype)
-        print("Device map:", getattr(self.model, "hf_device_map", None))
-        print("MPS available:", torch.backends.mps.is_available())
+        self.model.eval()
+        logging.getLogger(__name__).info("Model loaded on %s", self.model.device)
 
         repo_root = Path(__file__).resolve().parents[3]
         workspace_dir = repo_root / "lean-sandbox" / "projects"
 
         self.candidate_generator = CandidateGenerator(self.tokenizer, self.model)
-        self.retriever = Retriever()
         self.lean_validator = LeanValidator(workspace_dir, use_batching=True)
         self.semantic_validator = SemanticValidator(self.tokenizer, self.model)
         self.counterexample_validator = CounterexampleValidator()
@@ -54,18 +51,11 @@ class Formalizer:
                 payload.theorem
             )
 
-        with timing_tracker.measure_stage("retrieval_ms"):
-            retrieved_context = self.retriever.retrieve(
-                payload.theorem,
-                structured,
-                k=5,
-            )
-
         with timing_tracker.measure_stage("candidate_generation_ms"):
             candidate_strings = self.candidate_generator.generate(
                 payload.theorem,
                 structured,
-                retrieved_context,
+                [],
                 k=8,
                 sampling_mode="fast" if hybrid else payload.sampling_mode,
                 sampling_log=sampling_log,

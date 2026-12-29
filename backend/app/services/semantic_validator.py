@@ -1,3 +1,4 @@
+from app.services.inference import generate
 from app.services.model_json import decode_model_json, parse_judgment
 import json
 import re
@@ -28,8 +29,16 @@ class SemanticValidator:
         self.tokenizer = tokenizer
         self.model = model
 
-    def backtranslate(self, lean_code: str) -> str:
-        messages = [
+    def warm_shortlist(self, text, shortlist, timer):
+        if self.model is None or len(shortlist) < 2:
+            return
+        with timer.measure_stage("batched_evidence_ms"):
+            answers = generate(self, [self._backtranslation_prompt(c.lean_code) for c in shortlist], 128)
+            generate(self, [self._judgment_prompt(text, a) for a in answers], 128)
+            generate(self, [self._schema_prompt(a) for a in answers], 256)
+
+    def _backtranslation_prompt(self, lean_code):
+        return [
             {
                 "role": "system",
                 "content": (
@@ -43,21 +52,8 @@ class SemanticValidator:
             },
         ]
 
-        rendered = self.tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-
-        model_inputs = self.tokenizer([rendered], return_tensors="pt").to(self.model.device)
-        generated_ids = self.model.generate(
-            **model_inputs,
-            max_new_tokens=128,
-            do_sample=False,
-        )
-
-        output_ids = generated_ids[0][len(model_inputs.input_ids[0]) :]
-        return self.tokenizer.decode(output_ids, skip_special_tokens=True).strip()
+    def backtranslate(self, lean_code: str) -> str:
+        return generate(self, [self._backtranslation_prompt(lean_code)], 128)[0]
 
     def extract_original_schema(
         self,
@@ -150,12 +146,8 @@ class SemanticValidator:
 
         return score, "; ".join(reasons)
 
-    def judge_equivalence(
-        self,
-        original_text: str,
-        backtranslation: str,
-    ) -> tuple[str, str]:
-        messages = [
+    def _judgment_prompt(self, original_text, backtranslation):
+        return [
             {
                 "role": "system",
                 "content": (
@@ -174,28 +166,19 @@ class SemanticValidator:
             },
         ]
 
-        rendered = self.tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-
-        model_inputs = self.tokenizer([rendered], return_tensors="pt").to(self.model.device)
-        generated_ids = self.model.generate(
-            **model_inputs,
-            max_new_tokens=128,
-            do_sample=False,
-        )
-
-        output_ids = generated_ids[0][len(model_inputs.input_ids[0]) :]
-        raw_text = self.tokenizer.decode(output_ids, skip_special_tokens=True).strip()
+    def judge_equivalence(
+        self,
+        original_text: str,
+        backtranslation: str,
+    ) -> tuple[str, str]:
+        raw_text = generate(self, [self._judgment_prompt(original_text, backtranslation)], 128)[0]
 
         json_text = self._extract_json_object(raw_text)
         json_text = self._clean_json_text(json_text)
         return parse_judgment(json_text)
 
-    def _extract_schema_by_llm(self, text: str) -> SemanticSchema:
-        messages = [
+    def _schema_prompt(self, text):
+        return [
             {
                 "role": "system",
                 "content": (
@@ -227,21 +210,8 @@ class SemanticValidator:
             },
         ]
 
-        rendered = self.tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-
-        model_inputs = self.tokenizer([rendered], return_tensors="pt").to(self.model.device)
-        generated_ids = self.model.generate(
-            **model_inputs,
-            max_new_tokens=256,
-            do_sample=False,
-        )
-
-        output_ids = generated_ids[0][len(model_inputs.input_ids[0]) :]
-        raw_text = self.tokenizer.decode(output_ids, skip_special_tokens=True).strip()
+    def _extract_schema_by_llm(self, text: str) -> SemanticSchema:
+        raw_text = generate(self, [self._schema_prompt(text)], 256)[0]
 
         json_text = self._extract_json_object(raw_text)
         json_text = self._clean_json_text(json_text)

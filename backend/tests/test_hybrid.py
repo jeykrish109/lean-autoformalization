@@ -10,7 +10,6 @@ from app.services.formalizer import Formalizer
 from app.services.hybrid import DirectGenerator, direct_candidate, pool
 from app.services.lean_validator import LeanValidator
 from app.services.ranking import CandidateRanker
-from app.services.retriever import Retriever
 from app.services.semantic_validator import SemanticValidator
 
 
@@ -56,7 +55,6 @@ class Hybrid(unittest.TestCase):
                               quantifiers=["forall"], hypotheses=[], conclusion="Odd n")
         f.candidate_generator = CandidateGenerator(None, None)
         f.candidate_generator.extract_structure = Mock(return_value=s)
-        f.retriever = Retriever()
         f.lean_validator = LeanValidator(Path("."))
         f.lean_validator.typecheck_candidate = Mock(return_value=CompletedProcess([], 0, "", ""))
         f.lean_validator.check_equivalence_pairs = Mock(return_value=[])
