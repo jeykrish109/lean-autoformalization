@@ -14,6 +14,9 @@ from app.models.schemas import (
 )
 
 
+DOMAIN_MISMATCH = "Candidate domain does not match extracted structure"
+
+
 class LeanValidator:
     def __init__(
         self,
@@ -336,7 +339,7 @@ class LeanValidator:
         if has_trivial_assumption:
             reasons.append("Candidate contains a trivializing assumption")
         if not domain_matches_expected:
-            reasons.append("Candidate domain does not match extracted structure")
+            reasons.append(DOMAIN_MISMATCH)
         if has_undeclared_identifiers:
             reasons.append("Candidate introduces undeclared identifiers")
 

@@ -55,7 +55,7 @@ class StructuredTheorem(BaseModel):
 class FormalizeRequest(BaseModel):
     theorem: str
 
-    sampling_mode: Literal["fast", "adaptive", "full"] = Field(
+    sampling_mode: Literal["fast", "adaptive", "full", "hybrid"] = Field(
         default="full",
         description="Candidate generation sampling strategy.",
     )
@@ -75,6 +75,8 @@ class CandidateCheckResult(BaseModel):
     has_trivial_assumption: bool
     domain_matches_expected: bool
     rejection_reasons: list[str]
+    soft_warnings: list[str] = Field(default_factory=list)
+    ranking_points: dict[str, int] = Field(default_factory=dict)
     equivalence_cluster_id: str | None = None
     equivalence_cluster_size: int | None = None
 
@@ -124,7 +126,7 @@ class CounterexampleCheckResult(BaseModel):
     search_bound: int | None = None
 
 class SamplingDecision(BaseModel):
-    mode: Literal["fast", "adaptive", "full"]
+    mode: Literal["fast", "adaptive", "full", "hybrid"]
     requested_candidates: int
     max_new_tokens: int
     complexity_score: int
@@ -163,6 +165,9 @@ class FormalizeResponse(BaseModel):
     equivalence_clusters: list[CandidateCluster] | None = None
     counterexample_checks: list[CounterexampleCheckResult] | None = None
     timings: dict[str, float] | None = None
+    candidate_origins: dict[str, list[str]] | None = None
+    direct_output: str | None = None
+    direct_issue: str | None = None
     candidate_sources: dict[str, list[int]] | None = None
     sampling_decision: SamplingDecision | None = None
 

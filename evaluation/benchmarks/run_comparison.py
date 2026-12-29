@@ -191,25 +191,25 @@ def summarize(folder):
     write_csv(folder/"ablation.csv",["id","trial","same_nonempty_pool","selection_changed","disagreements"],comparison)
 
 
-def main():
+def main(argv=None, *, dataset_name="development", modes=MODES):
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="pilot")
     p.add_argument("--limit", type=int, default=1)
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--timeout",type=int,default=180)
-    p.add_argument("--modes",nargs="+",choices=MODES,default=list(CORE))
+    p.add_argument("--modes",nargs="+",choices=modes,default=list(CORE))
     p.add_argument("--normalize-raw",action="store_true")
     p.add_argument("--summarize",action="store_true")
     p.add_argument("--dry-run",action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9_-]+",args.run):
         p.error("Choose a simple run name")
     folder = ROOT / "evaluation/results" / args.run
     if args.summarize:
         summarize(folder)
         return
-    dataset = ROOT / "evaluation/datasets/development.jsonl"
+    dataset = ROOT / "evaluation/datasets" / f"{dataset_name}.jsonl"
     cases = [json.loads(line) for line in dataset.read_text(encoding="utf8").splitlines() if line.strip()]
     if not 1 <= args.limit <= len(cases) or min(args.runs,args.timeout)<1:
         p.error("Invalid limit, timeout or run count")

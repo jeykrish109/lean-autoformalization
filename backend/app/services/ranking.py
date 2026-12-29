@@ -1,3 +1,4 @@
+from app.services.lean_validator import DOMAIN_MISMATCH
 from app.models.schemas import CandidateCheckResult, CounterexampleCheckResult
 
 
@@ -100,7 +101,7 @@ class CandidateRanker:
             candidate.compiles
             and candidate.parse_ok
             and candidate.typecheck_ok
-            and candidate.domain_matches_expected
+            and (candidate.domain_matches_expected or DOMAIN_MISMATCH in candidate.soft_warnings)
             and not candidate.rejection_reasons
             and not candidate.uses_axiom
             and not candidate.uses_admit

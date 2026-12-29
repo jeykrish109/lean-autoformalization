@@ -7,14 +7,24 @@ LABEL_POINTS = {"Equivalent": 8, "Stronger": -6, "Weaker": -6,
                 "Contradictory": -12, "TypeMismatch": -12, "Ambiguous": 0}
 
 
-def collect(validator, timer, text, original, candidate, can_skip):
+def collect(validator, timer, text, original, candidate, can_skip, *, judge_first=False):
     evidence = SemanticEvidence(candidate_id=candidate.candidate_id, base_score=candidate.score)
+    def judge():
+        with timer.measure_stage("semantic_judging_ms"):
+            label, reason = validator.judge_equivalence(text, evidence.backtranslation)
+            if label not in LABEL_POINTS:
+                raise ValueError("Unexpected judge label")
+            evidence.label, evidence.reason = label, reason
+
     stage = "backtranslation"
     try:
         with timer.measure_stage("backtranslation_ms"):
             evidence.backtranslation = validator.backtranslate(candidate.lean_code)
             if not evidence.backtranslation or not evidence.backtranslation.strip():
                 raise ValueError("Empty backtranslation")
+        if judge_first:
+            stage = "semantic_judging"
+            judge()
         stage = "backtranslation_schema"
         with timer.measure_stage("backtranslation_schema_ms"):
             evidence.schema_result = validator.extract_text_schema(evidence.backtranslation)
@@ -27,12 +37,9 @@ def collect(validator, timer, text, original, candidate, can_skip):
         if can_skip and evidence.similarity >= 0.95:
             evidence.reason = "Skipped optional judge: single eligible candidate, bounded check passed and high schema similarity."
             return evidence
-        stage = "semantic_judging"
-        with timer.measure_stage("semantic_judging_ms"):
-            label, reason = validator.judge_equivalence(text, evidence.backtranslation)
-            if label not in LABEL_POINTS:
-                raise ValueError("Unexpected judge label")
-            evidence.label, evidence.reason = label, reason
+        if not judge_first:
+            stage = "semantic_judging"
+            judge()
     except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
         # Parsing errors are local to optional evidence. Do not swallow runtime failures.
         evidence.issue = f"{stage}: {type(exc).__name__}"
